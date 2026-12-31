@@ -23,9 +23,7 @@
                     type="button"
                     id="theme-toggle"
                     class="icon-btn"
-                    data-label-light="Cambiar a tema claro"
-                    data-label-dark="Cambiar a tema oscuro"
-                    aria-label="Cambiar a tema oscuro"
+                    aria-label="Tema oscuro"
                     aria-pressed="false"
                 >
                     <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -47,17 +45,17 @@
         </div>
     </header>
 
-    <main id="contenido">
+    <main id="contenido" tabindex="-1">
         <section class="container">
             <div class="reading-width error-card">
-                <p class="font-mono text-muted">// HTTP 404</p>
-                <h1 class="hero-title">Recurso no encontrado / Page not found</h1>
-                <p class="font-serif-sm text-muted">
-                    La ruta solicitada no existe o fue movida. Puedes volver al inicio en español o al resumen técnico en inglés.
+                <p class="font-mono text-muted"><span aria-hidden="true">//</span> HTTP 404</p>
+                <h1 class="hero-title">Página no encontrada / Page not found</h1>
+                <p class="card-desc">
+                    La ruta solicitada no existe. Puedes volver al inicio en español o a la versión en inglés.
                 </p>
                 <div class="contact-actions">
-                    <a href="/" class="btn-editorial">Volver al inicio (ES)</a>
-                    <a href="/en/" class="pill pill--interactive" hreflang="en" lang="en">English Profile (/en/)</a>
+                    <a href="/" class="btn-editorial">Inicio (ES)</a>
+                    <a href="/en/" class="pill pill--interactive" hreflang="en" lang="en">English (/en/)</a>
                 </div>
             </div>
         </section>
@@ -67,8 +65,8 @@
         <div class="container footer-simple">
             <a href="/">Inicio</a> ·
             <a href="/en/" hreflang="en" lang="en">English</a> ·
-            <a href="/impressum.html" hreflang="de">Impressum</a> ·
-            <a href="/datenschutz.html" hreflang="de">Datenschutz</a>
+            <a href="/impressum" hreflang="de">Impressum</a> ·
+            <a href="/datenschutz" hreflang="de">Datenschutz</a>
         </div>
     </footer>
 
