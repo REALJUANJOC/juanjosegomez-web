@@ -899,6 +899,12 @@ a.card-editorial:hover {
 }
 
 /* Responsive */
+@media (max-width: 960px) {
+  .telemetry-pill {
+    display: none;
+  }
+}
+
 @media (max-width: 820px) {
   .bento-grid {
     grid-template-columns: 1fr;
