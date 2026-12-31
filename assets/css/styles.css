@@ -549,7 +549,7 @@ footer:target,
   flex-wrap: wrap;
   align-items: center;
   gap: 0.45rem;
-  margin-bottom: 0.65rem;
+  margin-bottom: 1.35rem;
 }
 
 .hero-stack-label {
@@ -565,13 +565,6 @@ footer:target,
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-}
-
-.hero-learning {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  margin-bottom: 1.25rem;
 }
 
 .hero-actions {
