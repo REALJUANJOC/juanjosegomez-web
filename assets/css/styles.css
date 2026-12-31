@@ -470,6 +470,13 @@ div[id] {
   display: none;
 }
 
+.lang-btn {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
 .btn-editorial {
   display: inline-flex;
   align-items: center;
@@ -600,6 +607,36 @@ a.card-editorial:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-card);
   color: var(--text-main);
+}
+
+.card-editorial--empty {
+  background: transparent;
+  border: 1px dashed var(--border-control);
+  justify-content: center;
+  min-height: 180px;
+}
+
+.target-highlight {
+  animation: targetPulse 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  border-radius: 8px;
+}
+
+@keyframes targetPulse {
+  0% {
+    background-color: rgba(16, 185, 129, 0.12);
+    outline: 2px solid var(--status-dot);
+    outline-offset: 8px;
+  }
+  70% {
+    background-color: rgba(16, 185, 129, 0.04);
+    outline: 2px solid rgba(16, 185, 129, 0.4);
+    outline-offset: 8px;
+  }
+  100% {
+    background-color: transparent;
+    outline: 2px solid transparent;
+    outline-offset: 8px;
+  }
 }
 
 .card-header {

@@ -107,6 +107,39 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Anchor navigation with subtle green target highlight
+  const prefersReducedMotion =
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (event) => {
+      const targetId = anchor.getAttribute('href');
+      if (!targetId || targetId === '#') return;
+
+      const targetEl = document.querySelector(targetId);
+      if (!targetEl) return;
+
+      event.preventDefault();
+      window.history.pushState(null, '', targetId);
+      targetEl.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+        block: 'start'
+      });
+
+      if (!prefersReducedMotion) {
+        targetEl.classList.remove('target-highlight');
+        void targetEl.offsetWidth;
+        targetEl.classList.add('target-highlight');
+        targetEl.addEventListener(
+          'animationend',
+          () => targetEl.classList.remove('target-highlight'),
+          { once: true }
+        );
+      }
+    });
+  });
+
   // Category filter buttons (supports both published articles and segment notices)
   const filterBtns = document.querySelectorAll('.filter-btn');
   const articles = document.querySelectorAll('.article-item');
