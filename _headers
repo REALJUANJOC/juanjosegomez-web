@@ -6,19 +6,24 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   Cross-Origin-Opener-Policy: same-origin
-  Cross-Origin-Resource-Policy: same-origin
 
-/impressum.html
+/impressum
   X-Robots-Tag: noindex, follow
 
-/datenschutz.html
+/datenschutz
   X-Robots-Tag: noindex, follow
+
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
 
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
 
 /assets/img/*
   Cache-Control: public, max-age=604800
+
+/assets/cv/*
+  Cache-Control: public, max-age=3600, must-revalidate
 
 /assets/css/*
   Cache-Control: public, max-age=3600, must-revalidate
