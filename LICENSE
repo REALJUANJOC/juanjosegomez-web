@@ -20,8 +20,8 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
----
-Scope Note: This MIT License applies exclusively to the source code (HTML, CSS,
-JavaScript, and configuration files) in this repository. Editorial texts,
-technical dossiers, and research analyses remain protected by German copyright
-law (Urheberrecht) unless explicitly stated otherwise.
+Scope: This MIT License applies only to the source code (HTML structure, CSS,
+JavaScript, and configuration files). The visible text content of the HTML
+pages, written analyses, and editorial material are excluded from this license
+and remain protected under German copyright law (Urheberrecht) unless stated
+otherwise.
