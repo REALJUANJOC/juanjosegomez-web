@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Página no encontrada | Juan José Gómez</title>
+    <meta name="robots" content="noindex, follow">
+
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <meta name="theme-color" content="#FBFBFA" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0E1117" media="(prefers-color-scheme: dark)">
+
+    <script src="/assets/js/theme-init.js"></script>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container nav-bar">
+            <a href="/" class="brand-link">← JUAN JOSÉ GÓMEZ</a>
+            <div class="nav-actions">
+                <button
+                    type="button"
+                    id="theme-toggle"
+                    class="icon-btn"
+                    data-label-light="Cambiar a tema claro"
+                    data-label-dark="Cambiar a tema oscuro"
+                    aria-label="Cambiar a tema oscuro"
+                    aria-pressed="false"
+                >
+                    <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2"></path>
+                        <path d="M12 20v2"></path>
+                        <path d="m4.93 4.93 1.41 1.41"></path>
+                        <path d="m17.66 17.66 1.41 1.41"></path>
+                        <path d="M2 12h2"></path>
+                        <path d="M20 12h2"></path>
+                        <path d="m6.34 17.66-1.41 1.41"></path>
+                        <path d="m19.07 4.93-1.41 1.41"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="contenido">
+        <section class="container">
+            <div class="reading-width error-card">
+                <p class="font-mono text-muted">// HTTP 404</p>
+                <h1 class="hero-title">Recurso no encontrado / Page not found</h1>
+                <p class="font-serif-sm text-muted">
+                    La ruta solicitada no existe o fue movida. Puedes volver al inicio en español o al resumen técnico en inglés.
+                </p>
+                <div class="contact-actions">
+                    <a href="/" class="btn-editorial">Volver al inicio (ES)</a>
+                    <a href="/en/" class="pill pill--interactive" hreflang="en" lang="en">English Profile (/en/)</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-simple">
+            <a href="/">Inicio</a> ·
+            <a href="/en/" hreflang="en" lang="en">English</a> ·
+            <a href="/impressum.html" hreflang="de">Impressum</a> ·
+            <a href="/datenschutz.html" hreflang="de">Datenschutz</a>
+        </div>
+    </footer>
+
+    <script src="/assets/js/main.js" defer></script>
+</body>
+</html>
