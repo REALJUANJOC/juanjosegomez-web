@@ -80,6 +80,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Automatic copyright year range starting from 2026
+  const yearNode = document.getElementById('copyright-year');
+  if (yearNode) {
+    const currentYear = new Date().getFullYear();
+    if (currentYear > 2026) {
+      yearNode.textContent = `2026–${currentYear}`;
+    }
+  }
+
   // Mobile navigation drawer
   const navToggle = document.getElementById('nav-toggle');
   const mobileNav = document.getElementById('mobile-nav');
