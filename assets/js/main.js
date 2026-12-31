@@ -25,8 +25,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const syncThemeUI = (isDark) => {
     if (!themeToggle) return;
     if (moonIcon && sunIcon) {
-      moonIcon.hidden = isDark;
-      sunIcon.hidden = !isDark;
+      moonIcon.toggleAttribute('hidden', isDark);
+      sunIcon.toggleAttribute('hidden', !isDark);
     }
     const labelToLight = themeToggle.dataset.labelLight || 'Switch to light theme';
     const labelToDark = themeToggle.dataset.labelDark || 'Switch to dark theme';
