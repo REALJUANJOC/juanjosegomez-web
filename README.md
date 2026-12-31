@@ -9,7 +9,7 @@ Deployed continuously via **Cloudflare Pages** from the `main` branch.
 - **Zero runtime dependencies:** Built with semantic HTML5, native CSS Grid/Flexbox, and minimal Vanilla JavaScript (no CSS/JS frameworks, no external CDNs, no build step).
 - **German & EU privacy compliance (DSGVO / TDDDG):** All web fonts (`Inter`, `JetBrains Mono`, `Newsreader`) are self-hosted as variable `.woff2` subsets (`latin` + `latin-ext`), icons are inline SVGs, and zero third-party tracking or analytics scripts are loaded.
 - **Strict HTTP security headers:** Configured via Cloudflare Pages `_headers` with a strict `Content-Security-Policy` (`script-src 'self'`, no `'unsafe-inline'`), HSTS, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, and `Permissions-Policy`.
-- **Accessibility (WCAG 2.1 AA):** Audited light/dark contrast ratios, keyboard navigation with `:focus-visible`, skip link, semantic landmarks, ARIA states, and `prefers-reduced-motion` support.
+- **Accessibility (WCAG 2.1 AA-oriented):** Audited light/dark contrast ratios, keyboard navigation with `:focus-visible`, skip link, semantic landmarks, ARIA states, and `prefers-reduced-motion` support.
 - **Honest scope & bilingual entry:** Spanish primary portal (`/`) paired with an English technical summary (`/en/`) oriented toward engineering teams and recruiters in Germany and Europe.
 
 ## Architecture Decisions
