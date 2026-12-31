@@ -5,195 +5,142 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Datenschutzerklärung | Juan José Gómez</title>
     <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://juanjosegomez.com/datenschutz.html">
 
-    <!-- Ejecución síncrona anti-FOUC -->
-    <script>
-        (function() {
-            const savedTheme = localStorage.getItem('theme');
-            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-                document.documentElement.setAttribute('data-bs-theme', 'dark');
-            }
-        })();
-    </script>
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <meta name="theme-color" content="#FBFBFA" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0E1117" media="(prefers-color-scheme: dark)">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-
-    <style>
-        :root {
-            --bg-canvas: #FBFBFA;
-            --text-main: #1E2022;
-            --text-muted: #636B74;
-            --accent-navy: #1A365D;
-            --border-hairline: #E5E7EB;
-            --card-bg: #FFFFFF;
-            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-            --font-serif: 'Newsreader', Georgia, serif;
-            --font-mono: 'JetBrains Mono', monospace;
-        }
-
-        [data-theme="dark"] {
-            --bg-canvas: #0E1117;
-            --text-main: #F3F4F6;
-            --text-muted: #9CA3AF;
-            --accent-navy: #60A5FA;
-            --border-hairline: #21262D;
-            --card-bg: #161B22;
-        }
-
-        body {
-            background-color: var(--bg-canvas);
-            color: var(--text-main);
-            font-family: var(--font-sans);
-            -webkit-font-smoothing: antialiased;
-        }
-
-        .reading-width { max-width: 680px; margin: 0 auto; }
-        .font-mono { font-family: var(--font-mono); font-size: 0.85rem; }
-        .font-serif { font-family: var(--font-serif); line-height: 1.7; }
-        .nav-glass {
-            background: rgba(251, 251, 250, 0.85);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-hairline);
-            padding: 0.75rem 0;
-        }
-        [data-theme="dark"] .nav-glass {
-            background: rgba(14, 17, 23, 0.85);
-            border-bottom: 1px solid var(--border-hairline);
-        }
-        .pill {
-            display: inline-flex;
-            align-items: center;
-            padding: 0.25rem 0.6rem;
-            border: 1px solid var(--border-hairline);
-            border-radius: 4px;
-            background: var(--card-bg);
-            color: var(--text-muted);
-        }
-        a {
-            color: var(--text-main);
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-        a:hover {
-            color: var(--accent-navy);
-        }
-        article a {
-            color: var(--accent-navy);
-            text-decoration: underline;
-            text-underline-offset: 3px;
-        }
-        article a:hover {
-            opacity: 0.8;
-        }
-    </style>
+    <script src="/assets/js/theme-init.js"></script>
+    <link rel="stylesheet" href="/assets/css/styles.css">
 </head>
 <body>
+    <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
 
-    <!-- Global Navigation -->
-    <nav class="navbar fixed-top nav-glass">
-        <div class="container d-flex justify-content-between align-items-center">
-            <a href="/" class="fw-bold text-main fs-6 text-decoration-none">← JUAN JOSÉ GÓMEZ</a>
-            <button id="theme-toggle" class="pill font-mono" style="cursor: pointer; background: transparent; padding: 0.35rem 0.6rem;" aria-label="Theme Switcher">
-                <i class="bi bi-moon-stars" id="theme-icon"></i>
-            </button>
+    <header class="site-header">
+        <div class="container nav-bar">
+            <a href="/" class="brand-link">← JUAN JOSÉ GÓMEZ</a>
+            <div class="nav-actions">
+                <div class="lang-switch" aria-label="Sprachauswahl">
+                    <a href="/" hreflang="es" lang="es">ES</a>
+                    <span class="lang-sep" aria-hidden="true">/</span>
+                    <a href="/en/" hreflang="en" lang="en">EN</a>
+                </div>
+                <button
+                    type="button"
+                    id="theme-toggle"
+                    class="icon-btn"
+                    data-label-light="Zum hellen Design wechseln"
+                    data-label-dark="Zum dunklen Design wechseln"
+                    aria-label="Zum dunklen Design wechseln"
+                    aria-pressed="false"
+                >
+                    <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2"></path>
+                        <path d="M12 20v2"></path>
+                        <path d="m4.93 4.93 1.41 1.41"></path>
+                        <path d="m17.66 17.66 1.41 1.41"></path>
+                        <path d="M2 12h2"></path>
+                        <path d="M20 12h2"></path>
+                        <path d="m6.34 17.66-1.41 1.41"></path>
+                        <path d="m19.07 4.93-1.41 1.41"></path>
+                    </svg>
+                </button>
+            </div>
         </div>
-    </nav>
+    </header>
 
-    <!-- Main Content -->
-    <main class="container" style="padding-top: 7rem; padding-bottom: 4rem;">
-        <article class="reading-width">
-            <h1 class="fs-2 fw-bold mb-4">Datenschutzerklärung</h1>
-            <section class="mb-4">
-                <h2 class="font-mono text-muted fs-6 mb-2">// 1. VERANTWORTLICHE STELLE</h2>
-                <p class="font-serif text-muted fs-6">
+    <main id="inhalt" class="container section--legal">
+        <article class="reading-width legal-article">
+            <h1>Datenschutzerklärung</h1>
+
+            <section class="legal-section">
+                <h2>// 1. VERANTWORTLICHE STELLE</h2>
+                <p class="font-serif-sm text-muted">
                     Verantwortlicher im Sinne der Datenschutz-Grundverordnung (DSGVO):<br>
-                    <strong class="text-main">Juan José Gómez</strong><br>
+                    <strong>Juan José Gómez</strong><br>
                     Aachen, Nordrhein-Westfalen, Deutschland<br>
-                    E-Mail: juan@juanjosegomez.com
-                </p>
-            </section>
-            
-            <section class="mb-4">
-                <h2 class="font-mono text-muted fs-6 mb-2">// 2. BEREITSTELLUNG DER WEBSITE (CLOUDFLARE PAGES)</h2>
-                <p class="font-serif text-muted fs-6">
-                    Diese Website wird als statische Seite über Cloudflare Pages gehostet. Anbieter ist die Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA.
-                </p>
-                <p class="font-serif text-muted fs-6">
-                    Beim Aufruf der Website erfasst Cloudflare automatisch technische Verbindungsdaten (Server-Logfiles), darunter Ihre IP-Adresse, Zugriffszeitpunkt, Browsertyp und aufgerufene URL. Dies dient der Gewährleistung von Stabilität, Sicherheit und Schutz vor DDoS-Angriffen gemäß Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse). Die Datenübertragung in die USA erfolgt auf Grundlage der Standardvertragsklauseln der EU-Kommission bzw. des EU-US Data Privacy Frameworks.
+                    E-Mail: <a href="mailto:juan@juanjosegomez.com">juan@juanjosegomez.com</a>
                 </p>
             </section>
 
-            <section class="mb-4">
-                <h2 class="font-mono text-muted fs-6 mb-2">// 3. LOKALE SPEICHERUNG (LOCALSTORAGE)</h2>
-                <p class="font-serif text-muted fs-6">
-                    Diese Website verwendet keine Tracking-Cookies und keine Analysetools. Zur Speicherung Ihrer Darstellungspräferenz (helles oder dunkles Design) wird ein Eintrag im lokalen Speicher Ihres Browsers (<code class="font-mono">localStorage</code>) hinterlegt. Diese Speicherung ist technisch erforderlich gemäß § 25 Abs. 2 Nr. 2 TDDDG, um Ihnen das gewünschte Erscheinungsbild beim Seitenwechsel bereitzustellen.
+            <section class="legal-section">
+                <h2>// 2. HOSTING UND BEREITSTELLUNG (CLOUDFLARE PAGES)</h2>
+                <p class="font-serif-sm text-muted">
+                    Diese Website wird als rein statische Seite über Cloudflare Pages bereitgestellt. Anbieter ist die Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. Die Verarbeitung erfolgt auf Grundlage des Auftragsverarbeitungsvertrags (Data Processing Addendum) von Cloudflare gemäß Art. 28 DSGVO.
+                </p>
+                <p class="font-serif-sm text-muted">
+                    Beim Aufruf der Website verarbeitet Cloudflare automatisch technisch notwendige Verbindungsdaten (z. B. IP-Adresse, Zeitpunkt des Zugriffs, aufgerufene URL, HTTP-Statuscode, Browser- und Betriebssysteminformationen). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der sicheren, stabilen Auslieferung sowie der Abwehr von Missbrauch und DDoS-Angriffen). Die Protokolldaten werden nur solange vorgehalten, wie es für Sicherheit und Netzbetrieb erforderlich ist.
+                </p>
+                <p class="font-serif-sm text-muted">
+                    Eine Datenübermittlung in die USA stützt sich auf die Zertifizierung von Cloudflare unter dem EU-US Data Privacy Framework (DPF) sowie ergänzend auf die Standardvertragsklauseln der EU-Kommission (Art. 46 DSGVO). Alle verwendeten Schriftarten (<code>.woff2</code>), Stylesheets, Skripte und Grafiken werden lokal über diese Domain ausgeliefert; es findet kein Abruf externer Schriftarten- oder Skript-CDNs statt.
                 </p>
             </section>
 
-            <section class="mb-4">
-                <h2 class="font-mono text-muted fs-6 mb-2">// 4. KONTAKTAUFNAHME PER E-MAIL</h2>
-                <p class="font-serif text-muted fs-6">
-                    Wenn Sie per E-Mail Kontakt mit uns aufnehmen, werden die von Ihnen übermittelten Daten (z. B. E-Mail-Adresse, Name und Inhalt der Nachricht) ausschließlich zur Bearbeitung und Beantwortung Ihrer Anfrage verarbeitet (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO). Eine Weitergabe an Dritte erfolgt nicht.
+            <section class="legal-section">
+                <h2>// 3. LOKALE SPEICHERUNG (LOCALSTORAGE)</h2>
+                <p class="font-serif-sm text-muted">
+                    Diese Website setzt keine Tracking-Cookies, keine Reichweitenmessung und keine Werbenetzwerke ein. Erst wenn Sie aktiv die Schaltfläche zum Wechsel zwischen hellem und dunklem Design betätigen, wird ein einzelner Eintrag (<code>theme</code>) im lokalen Speicher Ihres Browsers (<code>localStorage</code>) abgelegt.
+                </p>
+                <p class="font-serif-sm text-muted">
+                    Diese Speicherung ist technisch erforderlich gemäß § 25 Abs. 2 Nr. 2 TDDDG, um das von Ihnen ausdrücklich gewählte Erscheinungsbild beim Seitenwechsel beizubehalten. Der Wert verbleibt ausschließlich lokal in Ihrem Browser und kann jederzeit über die Browsereinstellungen gelöscht werden.
                 </p>
             </section>
 
-            <section class="mb-4">
-                <h2 class="font-mono text-muted fs-6 mb-2">// 5. RECHTE DER BETROFFENEN PERSON</h2>
-                <p class="font-serif text-muted fs-6">
-                    Sie haben nach der DSGVO folgende Rechte bezüglich Ihrer personenbezogenen Daten:
+            <section class="legal-section">
+                <h2>// 4. KONTAKTAUFNAHME PER E-MAIL</h2>
+                <p class="font-serif-sm text-muted">
+                    Diese Website enthält keine Kontakt- oder Newsletter-Formulare. Wenn Sie mir freiwillig eine E-Mail an <a href="mailto:juan@juanjosegomez.com">juan@juanjosegomez.com</a> senden, werden die übermittelten Daten (E-Mail-Adresse, Absendername, Betreff und Nachrichteninhalt) ausschließlich zur Bearbeitung und Beantwortung Ihres Anliegens verarbeitet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Anfragen bzw. Bewerbungskommunikation) oder Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung allgemeiner Anfragen).
                 </p>
-                <ul class="font-serif text-muted fs-6 ps-3">
+                <p class="font-serif-sm text-muted">
+                    Eingehende E-Mails an diese Domain werden technisch über Cloudflare Email Routing (Cloudflare, Inc.) weitergeleitet und in meinem E-Mail-Postfach bei Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, Irland / Google LLC, USA — Gmail) empfangen und gespeichert. Soweit dabei eine Übermittlung in die USA erfolgt, stützt sich diese auf das EU-US Data Privacy Framework (DPF) bzw. Standardvertragsklauseln der EU-Kommission.
+                </p>
+                <p class="font-serif-sm text-muted">
+                    <strong>Speicherdauer:</strong> E-Mail-Anfragen werden gelöscht, sobald das jeweilige Anliegen abschließend geklärt ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.
+                </p>
+            </section>
+
+            <section class="legal-section">
+                <h2>// 5. PFLICHT ZUR BEREITSTELLUNG &amp; PROFILING</h2>
+                <p class="font-serif-sm text-muted">
+                    Die Bereitstellung personenbezogener Daten ist weder gesetzlich noch vertraglich vorgeschrieben; ohne die technisch notwendige Übermittlung der IP-Adresse ist jedoch der Abruf der Website nicht möglich. Eine automatisierte Entscheidungsfindung einschließlich Profiling (Art. 22 DSGVO) findet nicht statt.
+                </p>
+            </section>
+
+            <section class="legal-section">
+                <h2>// 6. RECHTE DER BETROFFENEN PERSON</h2>
+                <p class="font-serif-sm text-muted">
+                    Sie haben nach der DSGVO folgende Rechte hinsichtlich der Sie betreffenden personenbezogenen Daten:
+                </p>
+                <ul class="font-serif-sm text-muted">
                     <li>Recht auf Auskunft (Art. 15 DSGVO)</li>
                     <li>Recht auf Berichtigung (Art. 16 DSGVO)</li>
                     <li>Recht auf Löschung (Art. 17 DSGVO)</li>
                     <li>Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+                    <li>Recht auf Datenübertragbarkeit (Art. 20 DSGVO)</li>
                     <li>Recht auf Widerspruch gegen die Verarbeitung (Art. 21 DSGVO)</li>
                 </ul>
-                <p class="font-serif text-muted fs-6">
-                    Zudem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Die für Nordrhein-Westfalen zuständige Behörde ist:<br>
-                    <em class="text-main">Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW), Kavalleriestraße 2-4, 40213 Düsseldorf.</em>
+                <p class="font-serif-sm text-muted">
+                    Zudem haben Sie gemäß Art. 77 DSGVO das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Die für Nordrhein-Westfalen zuständige Aufsichtsbehörde ist:<br>
+                    <em>Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW), Kavalleriestraße 2-4, 40213 Düsseldorf</em> (<a href="https://www.ldi.nrw.de" target="_blank" rel="noopener noreferrer">www.ldi.nrw.de</a>).
                 </p>
             </section>
         </article>
     </main>
 
-    <!-- Footer -->
-    <footer class="container text-center py-4 border-top" style="border-color: var(--border-hairline) !important;">
-        <p class="font-mono text-muted mb-0" style="font-size: 0.75rem;">
-            <a href="/" class="text-muted">Startseite</a> · <a href="/impressum.html" class="text-muted">Impressum</a>
-        </p>
+    <footer class="site-footer">
+        <div class="container footer-simple">
+            <a href="/">Startseite (ES)</a> ·
+            <a href="/en/" hreflang="en" lang="en">English</a> ·
+            <a href="/impressum.html">Impressum</a>
+        </div>
     </footer>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const themeToggle = document.getElementById('theme-toggle');
-            const themeIcon = document.getElementById('theme-icon');
-
-            if (document.documentElement.getAttribute('data-theme') === 'dark') {
-                themeIcon.classList.replace('bi-moon-stars', 'bi-sun');
-            }
-
-            themeToggle.addEventListener('click', () => {
-                const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-                if (isDark) {
-                    document.documentElement.removeAttribute('data-theme');
-                    document.documentElement.removeAttribute('data-bs-theme');
-                    localStorage.setItem('theme', 'light');
-                    themeIcon.classList.replace('bi-sun', 'bi-moon-stars');
-                } else {
-                    document.documentElement.setAttribute('data-theme', 'dark');
-                    document.documentElement.setAttribute('data-bs-theme', 'dark');
-                    localStorage.setItem('theme', 'dark');
-                    themeIcon.classList.replace('bi-moon-stars', 'bi-sun');
-                }
-            });
-        });
-    </script>
+    <script src="/assets/js/main.js" defer></script>
 </body>
 </html>
