@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <style>
+    .bg { fill: #0E1117; }
+    .border { stroke: #21262D; }
+    .fg { fill: #F3F4F6; }
+    .accent { fill: #60A5FA; }
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #FBFBFA; }
+      .border { stroke: #1A365D; }
+      .fg { fill: #1E2022; }
+      .accent { fill: #1A365D; }
+    }
+  </style>
+  <rect class="bg border" x="2" y="2" width="60" height="60" rx="12" stroke-width="3"/>
+  <text class="fg" x="32" y="40" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="700" letter-spacing="1">JG</text>
+  <rect class="accent" x="18" y="47" width="28" height="3" rx="1.5"/>
+</svg>
