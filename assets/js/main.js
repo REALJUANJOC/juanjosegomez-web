@@ -107,18 +107,28 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Category filter buttons (active when dossier entries exist)
+  // Category filter buttons (supports both published articles and segment notices)
   const filterBtns = document.querySelectorAll('.filter-btn');
   const articles = document.querySelectorAll('.article-item');
-  if (filterBtns.length > 0 && articles.length > 0) {
+  const segmentNotes = document.querySelectorAll('[data-segment-note]');
+
+  if (filterBtns.length > 0 && (articles.length > 0 || segmentNotes.length > 0)) {
     filterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         filterBtns.forEach((b) => b.setAttribute('aria-pressed', 'false'));
         btn.setAttribute('aria-pressed', 'true');
         const filterValue = btn.dataset.filter;
+
+        let visibleArticles = 0;
         articles.forEach((article) => {
           const match = filterValue === 'all' || article.dataset.category === filterValue;
           article.hidden = !match;
+          if (match) visibleArticles += 1;
+        });
+
+        segmentNotes.forEach((note) => {
+          const isMatch = visibleArticles === 0 && note.dataset.segmentNote === filterValue;
+          note.hidden = !isMatch;
         });
       });
     });
